@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --green:#03C75A; --green-d:#02A84B; --lime:#A6E35B;
+    --grad:linear-gradient(90deg,#03C75A 0%,#A6E35B 100%);
+    --grad-soft:linear-gradient(90deg,rgba(3,199,90,.10) 0%,rgba(166,227,91,.14) 100%);
+    --navy:#1D2A4D; --navy-2:#34436B; --navy-3:#5B6890;
+    --g50:#F6F8FA; --g100:#EEF1F4; --g200:#E2E6EB; --g400:#A9B1BC;
+    --sub:#6A7482; --text:#222833; --r:6px; --r-lg:8px;
+    --sh-1:0 1px 2px rgba(29,42,77,.05);
+    --sh-2:0 1px 2px rgba(29,42,77,.04),0 4px 12px rgba(29,42,77,.06);
+    --sh-3:0 2px 4px rgba(29,42,77,.05),0 10px 24px rgba(29,42,77,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    color:var(--text);background:#fff;font-size:15px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px}
+
+  /* Header */
+  .hero{background:var(--g50);border-bottom:1px solid var(--g200);position:relative}
+  .hero::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--grad)}
+  .hero .wrap{padding-top:56px;padding-bottom:44px}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--green-d);letter-spacing:.02em;margin-bottom:12px}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--green)}
+  .hero h1{font-size:28px;font-weight:700;color:var(--navy);letter-spacing:-.03em;line-height:1.3}
+  .hero p.lead{margin-top:10px;font-size:15.5px;color:var(--sub)}
+  .hero .meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+
+  /* Tags */
+  .tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;padding:4px 9px;border-radius:4px;background:#fff;border:1px solid var(--g200);color:var(--navy-2);line-height:1.4}
+  .tag.stack{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:var(--sh-1)}
+  .tag.green{background:rgba(3,199,90,.08);border-color:rgba(3,199,90,.25);color:var(--green-d)}
+
+  /* Project index */
+  .idx-lab{font-size:12px;font-weight:700;color:var(--navy-3);letter-spacing:.04em;margin-top:32px}
+  .index{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .index a{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--g200);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh-2);transition:border-color .15s,transform .15s,box-shadow .15s}
+  .index a:hover{border-color:var(--green);transform:translateY(-1px);box-shadow:var(--sh-3)}
+  .index a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .index .body{flex:1;min-width:0}
+  .index .no{font-size:12px;font-weight:700;color:var(--green-d)}
+  .index .t{font-size:16px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1.4}
+  .index .d{font-size:13px;color:var(--sub);margin-top:6px}
+  .index .go{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--navy-2);padding:7px 8px 7px 11px;border:1px solid var(--g200);border-radius:4px;background:var(--g50);white-space:nowrap;box-shadow:var(--sh-1);transition:background .15s,color .15s,border-color .15s}
+  .index .go svg{width:13px;height:13px;transition:transform .15s}
+  .index a:hover .go{background:var(--grad);border-color:transparent;color:#fff}
+  .index a:hover .go svg{transform:translateX(2px)}
+  .index.c3{grid-template-columns:repeat(3,1fr)}
+  .index.c3 a{padding:16px;gap:10px}
+  .index.c3 .t{font-size:14.5px}
+  .index.c3 .d{font-size:12.5px}
+
+  /* Project */
+  .project{padding:72px 0 24px}
+  .project + .project{border-top:1px solid var(--g200)}
+  .p-head{padding-bottom:28px;margin-bottom:36px;border-bottom:1px solid var(--g200)}
+  .p-no{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--grad);padding:3px 9px;border-radius:4px;letter-spacing:.04em}
+  .p-no.sum{background:var(--navy)}
+  .p-head h2{font-size:24px;font-weight:700;color:var(--navy);letter-spacing:-.03em;line-height:1.35;margin-top:12px}
+  .p-head .ctx{font-size:14.5px;color:var(--sub);margin-top:6px}
+  .p-meta{display:grid;grid-template-columns:repeat(3,auto) 1fr;margin-top:20px;border:1px solid var(--g200);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh-1)}
+  .p-meta div{padding:10px 16px;border-right:1px solid var(--g200)}
+  .p-meta div:last-child{border-right:0}
+  .p-meta dt{font-size:11.5px;color:var(--g400);font-weight:600;letter-spacing:.02em}
+  .p-meta dd{font-size:13.5px;font-weight:600;color:var(--navy);margin-top:2px}
+  .p-meta dd .tag{margin:2px 3px 0 0}
+  .summary{margin-top:20px;padding:16px 20px;background:var(--grad-soft);border-left:3px solid var(--green);border-radius:0 var(--r) var(--r) 0;font-size:15.5px;font-weight:500;color:var(--navy)}
+
+  /* Section */
+  .sec{margin-top:52px}
+  .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .sec-h .n{font-size:12px;font-weight:700;color:var(--green-d);background:rgba(3,199,90,.08);border:1px solid rgba(3,199,90,.25);padding:2px 7px;border-radius:4px}
+  .sec-h h3{font-size:18px;font-weight:700;color:var(--navy);letter-spacing:-.02em}
+  .sec-h .line{flex:1;height:1px;background:var(--g200)}
+  .sec-lead{font-size:14px;color:var(--sub);margin-bottom:14px}
+
+  .hl{color:var(--green-d);font-weight:600}
+  .mk{background:linear-gradient(transparent 58%,rgba(166,227,91,.45) 58%);font-weight:600;color:var(--navy)}
+  .nv{color:var(--navy);font-weight:600}
+
+  /* Problem cards */
+  .probs{display:grid;gap:10px}
+  .probs.c3{grid-template-columns:repeat(3,1fr)}
+  .probs.c4{grid-template-columns:repeat(4,1fr)}
+  .prob{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r-lg);padding:16px 16px 18px}
+  .prob .ic{width:30px;height:30px;border-radius:5px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .prob .ic svg{width:16px;height:16px;stroke:#fff}
+  .prob h4{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.4}
+  .prob p{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.6}
+
+  /* Decision cards */
+  .decs{display:grid;gap:12px}
+  .dec{border:1px solid var(--g200);border-radius:var(--r-lg);overflow:hidden;background:#fff;box-shadow:var(--sh-2)}
+  .dec-h{display:flex;align-items:center;gap:10px;padding:13px 18px;background:var(--g50);border-bottom:1px solid var(--g200)}
+  .dec-h .num{width:22px;height:22px;border-radius:4px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .dec-h h4{font-size:15px;font-weight:700;color:var(--navy)}
+  .dec-h .tag{margin-left:auto}
+  .dec-b{padding:16px 18px;display:grid;gap:8px}
+  .row{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline;font-size:14px}
+  .lbl{font-size:11.5px;font-weight:700;text-align:center;padding:2px 0;border-radius:4px;letter-spacing:.02em}
+  .lbl.p{background:var(--g100);color:var(--navy-3)}
+  .lbl.j{background:#E8ECF4;color:var(--navy-2)}
+  .lbl.s{background:rgba(3,199,90,.1);color:var(--green-d)}
+  .lbl.r{background:var(--navy);color:#fff}
+  .dec-fig{margin:4px 18px 18px;padding:18px;background:var(--g50);border:1px solid var(--g200);border-radius:var(--r)}
+  .note{margin:0 18px 18px;font-size:13px;color:var(--sub);padding:10px 14px;border:1px dashed var(--g200);border-radius:var(--r);background:#fff}
+  .note b{color:var(--navy-2)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* Flow diagram */
+  .flow{display:flex;align-items:stretch}
+  .node{flex:1;background:#fff;border:1px solid var(--g200);border-radius:var(--r);padding:12px;text-align:center;min-width:0;box-shadow:var(--sh-1)}
+  .node .k{font-size:11px;color:var(--g400);font-weight:600;letter-spacing:.02em}
+  .node .v{font-size:13.5px;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.4}
+  .node .s{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.45}
+  .node.on{border-color:var(--green);box-shadow:inset 0 3px 0 var(--green),var(--sh-1)}
+  .node.dark{background:var(--navy);border-color:var(--navy);box-shadow:0 4px 12px rgba(29,42,77,.18)}
+  .node.dark .v{color:#fff}.node.dark .k{color:#9FB0D6}.node.dark .s{color:#C8D1E6}
+  .arr{flex:none;width:26px;display:flex;align-items:center;justify-content:center;color:var(--g400)}
+  .arr svg{width:14px;height:14px}
+  .flow.tight .node{padding:10px 6px}
+  .flow.tight .node .v{font-size:12.5px}
+  .flow.tight .node .s{font-size:11.5px}
+  .flow.tight .arr{width:18px}
+  .layers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .layers .node{padding:12px 8px}
+
+  /* Mini cards */
+  .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .val{background:#fff;border:1px solid var(--g200);border-radius:var(--r);padding:14px;box-shadow:var(--sh-1)}
+  .val .vh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .val .vh b{font-size:13.5px;color:var(--navy)}
+  .block{font-size:11px;font-weight:700;color:#fff;background:var(--navy);padding:2px 6px;border-radius:3px;white-space:nowrap}
+  .val p{font-size:12.5px;color:var(--sub);line-height:1.5;margin-top:8px}
+
+  /* Metric */
+  .metric{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:4px 18px 18px;background:var(--navy);border-radius:var(--r);color:#fff;box-shadow:0 4px 12px rgba(29,42,77,.18)}
+  .metric .from{font-size:20px;font-weight:700;color:#9FB0D6;text-decoration:line-through;text-decoration-thickness:1px}
+  .metric .to{font-size:22px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .metric .cap{margin-left:auto;font-size:12.5px;color:#C8D1E6}
+  .metric svg{width:18px;height:18px;stroke:#9FB0D6;flex:none}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .metrics .metric{margin:0;flex-wrap:wrap;gap:10px}
+  .metrics .metric .cap{margin-left:0;width:100%}
+
+  /* Results */
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .res{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#fff;border:1px solid var(--g200);border-radius:var(--r);box-shadow:var(--sh-1)}
+  .res .ck{flex:none;width:20px;height:20px;border-radius:4px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .res .ck svg{width:12px;height:12px;stroke:#fff}
+  .res p{font-size:14px;line-height:1.55}
+  .res small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+
+  /* History */
+  .hist{position:relative;padding-left:22px}
+  .hist::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--green),var(--lime),var(--g200))}
+  .h-item{position:relative;padding-bottom:18px}
+  .h-item:last-child{padding-bottom:0}
+  .h-item::before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:2px;background:#fff;border:2px solid var(--green)}
+  .h-item:last-child::before{background:var(--green)}
+  .h-date{font-size:12px;font-weight:700;color:var(--green-d)}
+  .h-what{font-size:14.5px;font-weight:700;color:var(--navy);margin-top:2px}
+  .h-found{display:inline-flex;gap:6px;align-items:baseline;margin-top:6px;font-size:13px;color:var(--sub);background:var(--g50);border:1px solid var(--g200);padding:4px 10px;border-radius:4px}
+  .h-found b{font-size:11px;color:var(--navy-3);font-weight:700}
+
+  /* Before / After structure */
+  .struct{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}
+  .st-card{background:#fff;border:1px solid var(--g200);border-radius:var(--r);padding:16px;box-shadow:var(--sh-1)}
+  .st-card .cap{font-size:11.5px;font-weight:700;letter-spacing:.04em;margin-bottom:12px}
+  .st-card.before .cap{color:var(--g400)}
+  .st-card.after{border-color:var(--green)}
+  .st-card.after .cap{color:var(--green-d)}
+  .st-card p{font-size:12.5px;color:var(--sub);margin-top:10px}
+  .chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pill{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:4px;background:var(--g100);color:var(--navy-2)}
+  .pill.n{background:var(--navy);color:#fff}
+  .pill.g{background:rgba(3,199,90,.1);color:var(--green-d)}
+  .chain .ar{color:var(--g400);font-size:12px}
+  .perm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+  .perm-grid span{font-size:12px;font-weight:600;text-align:center;padding:7px 4px;border-radius:4px;background:var(--g50);border:1px solid var(--g200);color:var(--navy-2)}
+  .perm-grid span.sp{background:var(--navy);border-color:var(--navy);color:#fff}
+  .grant{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .grant div{font-size:12.5px;padding:8px 10px;border-radius:4px;background:var(--grad-soft);color:var(--navy)}
+  .grant b{color:var(--green-d);font-size:11.5px;display:block}
+
+  footer{margin-top:72px;border-top:1px solid var(--g200);background:var(--g50)}
+  footer .wrap{padding-top:22px;padding-bottom:28px;font-size:12.5px;color:var(--g400)}
+
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .hero h1{font-size:23px}
+    .index,.index.c3,.two,.results,.struct,.vals,.metrics{grid-template-columns:1fr}
+    .probs.c3,.probs.c4,.layers{grid-template-columns:1fr 1fr}
+    .p-meta{grid-template-columns:1fr 1fr}
+    .p-meta div{border-bottom:1px solid var(--g200)}
+    .flow{flex-direction:column}
+    .arr,.flow.tight .arr{width:auto;height:22px;transform:rotate(90deg)}
+    .perm-grid{grid-template-columns:repeat(3,1fr)}
+    .metric{flex-wrap:wrap}
+    .metric .cap{margin-left:0;width:100%}
+  }
+  @media print{
+    .project{break-before:page;padding-top:24px}
+    .dec,.prob,.res{break-inside:avoid}
+    .index a,.index .go,.dec,.p-meta,.res,.node,.st-card,.val,.metric,.tag.stack{box-shadow:none}
+    .node.on{box-shadow:inset 0 3px 0 var(--green)}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a2 2 0 002 2h8a2 2 0 002-2V8M12 12v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+</defs></svg>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">SERVICE PLANNING PORTFOLIO</div>
+  <h1>서비스 기획 포트폴리오</h1>
+  <p class="lead">백오피스 보안·권한 체계와 보안 운영 자동화를 중심으로 정리한 프로젝트 5건</p>
+  <div class="meta-row">
+    <span class="tag stack">백오피스</span>
+    <span class="tag stack">권한 체계</span>
+    <span class="tag stack">개인정보 보호</span>
+    <span class="tag stack">업무 자동화</span>
+    <span class="tag stack">AI Agent</span>
+    <span class="tag">KYC · AML</span>
+    <span class="tag">데이터 분석</span>
+    <span class="tag">MSA</span>
+  </div>
+
+  <div class="idx-lab">MAIN</div>
+  <nav class="index">
+    <a href="#p1">
+      <div class="body">
+        <div class="no">PROJECT 01</div>
+        <div class="t">백오피스 권한 체계 설계 및 개인정보 보안 처리</div>
+        <div class="d">접속기록 로그 · 반출 통제 · 3단 권한 구조</div>
+      </div>
+      <span class="go">바로 보기<svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a href="#p2">
+      <div class="body">
+        <div class="no">PROJECT 02</div>
+        <div class="t">슬랙 AI 에이전트 — 개인정보 파일 감지, 삭제 안내</div>
+        <div class="d">사내 보안 운영 자동화 · 오탐 대응 · 현황 점검</div>
+      </div>
+      <span class="go">바로 보기<svg><use href="#i-arrow"/></svg></span>
+    </a>
+  </nav>
+
+  <div class="idx-lab" style="margin-top:22px">SUMMARY</div>
+  <nav class="index c3">
+    <a href="#p3">
+      <div class="body">
+        <div class="no">PROJECT 03</div>
+        <div class="t">선불전자지급수단 서비스 구현</div>
+        <div class="d">KYC · AML · 회원 상태</div>
+      </div>
+      <span class="go">바로 보기<svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a href="#p4">
+      <div class="body">
+        <div class="no">PROJECT 04</div>
+        <div class="t">노쇼 위험도 예측 로직 구현</div>
+        <div class="d">룰 기반 모델 · 지표 튜닝</div>
+      </div>
+      <span class="go">바로 보기<svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a href="#p5">
+      <div class="body">
+        <div class="no">PROJECT 05</div>
+        <div class="t">MSA 플랫폼 구축</div>
+        <div class="d">태그 구조 · 서버 세팅 · 성능</div>
+      </div>
+      <span class="go">바로 보기<svg><use href="#i-arrow"/></svg></span>
+    </a>
+  </nav>
+</div></header>
+
+<main>
+
+<!-- ===================== PROJECT 01 ===================== -->
+<section class="project" id="p1"><div class="wrap">
+
+  <div class="p-head">
+    <span class="p-no">PROJECT 01</span>
+    <h2>백오피스 권한 체계 설계 및 개인정보 보안 처리</h2>
+    <p class="ctx">백오피스 개인정보 보안을 KISA 권고 수준으로 올리고, 이를 운영할 수 있는 사용자 단위 권한 체계로 개편</p>
+    <dl class="p-meta" style="grid-template-columns:auto auto 1fr">
+      <div><dt>회사</dt><dd>웍스메이트</dd></div>
+      <div><dt>영역</dt><dd>백오피스 보안 · 권한</dd></div>
+      <div><dt>KEYWORD</dt><dd><span class="tag">권한 체계</span><span class="tag">개인정보 보호</span><span class="tag">접속기록 로그</span></dd></div>
+    </dl>
+    <div class="summary">개인정보를 화면 · 파일 반출 · 저장/전송 3단계로 보호하고, 모든 개인정보 항목에 접근 가능한 인원을 <span class="hl">절반 이하로 축소</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">01</span><h3>문제</h3><span class="line"></span></div>
+    <div class="probs c4">
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-eye"/></svg></div>
+        <h4>볼 사람을 구분하지 못함</h4>
+        <p>열람 권한이 업무 처리 권한에 묶여 있음. 인증 업무 권한만 받아도 <span class="nv">건강진단서 등 민감정보까지 노출</span></p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-history"/></svg></div>
+        <h4>반출 후 추적 불가</h4>
+        <p>조회·다운로드 로그 체계 없음. 파일이 밖으로 나가면 <span class="nv">누가 가져갔는지 확인 불가</span></p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-grid"/></svg></div>
+        <h4>권한 체계의 한계</h4>
+        <p>부여 기준이 부서 단위, 설정 화면은 여러 곳에 분산, <span class="nv">메뉴와 기능 사이 위계 없음</span></p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-split"/></svg></div>
+        <h4>도구는 막지 못함</h4>
+        <p>사람의 화면 행동만 통제. 목록 한 번에 <span class="nv">개인정보가 통째로 실려 나가는 구조</span>는 그대로</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">02</span><h3>설계 판단</h3><span class="line"></span></div>
+    <div class="decs">
+
+      <div class="dec">
+        <div class="dec-h"><span class="num">A</span><h4>새는 지점을 3단계로 나눠 단계마다 보호</h4><span class="tag green">보안 처리</span></div>
+        <div class="dec-b">
+          <div class="row"><span class="lbl j">판단</span><span>보호 대상부터 정의. 위험도 상·중·하 등급표를 화면 처리, 반출 통제, 로그 대상 항목, 권한 분리의 공통 기준으로 사용</span></div>
+          <div class="row"><span class="lbl s">선택</span><span>화면에서 보는 순간, 파일로 내려받는 순간, 서버에 저장·전송되는 순간으로 구분. 화면은 <span class="mk">마스킹보다 미노출</span></span></div>
+        </div>
+        <div class="dec-fig">
+          <div class="flow">
+            <div class="node"><div class="k">STEP 1</div><div class="v">화면</div><div class="s">조회 버튼 + 권한 검증<br>검색은 전체 일치만 허용<br>건강정보 카드 분리</div></div>
+            <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+            <div class="node on"><div class="k">STEP 2</div><div class="v">파일 반출</div><div class="s">사유 유형 8종 + 10자 이상 사유<br>워터마크(사용자 ID · 일시 · 트랜잭션 ID)<br>계좌번호 포함 엑셀은 비밀번호</div></div>
+            <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+            <div class="node"><div class="k">STEP 3</div><div class="v">저장 · 전송</div><div class="s">주민번호·계좌번호 컬럼 암호화<br>저장소 전반 암호화<br>전 구간 https(TLS 1.2 이상)</div></div>
+          </div>
+        </div>
+        <div class="metric">
+          <svg><use href="#i-doc"/></svg>
+          <span class="from">무제한</span>
+          <svg style="stroke:var(--lime)"><use href="#i-arrow"/></svg>
+          <span class="to">최대 1,000행</span>
+          <span class="cap">엑셀 1회 다운로드 상한 (정산내역 3,000행)</span>
+        </div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-h"><span class="num">B</span><h4>접속기록 로그와 워터마크를 연결해 역추적</h4><span class="tag green">접속기록</span></div>
+        <div class="dec-b">
+          <div class="row"><span class="lbl p">문제</span><span>유출이 생겨도 누가, 언제, 무엇을 받았는지 확인할 방법이 없음</span></div>
+          <div class="row"><span class="lbl j">판단</span><span>프론트에서 숨겼더라도 API가 값을 내려주면 로그 대상. 실패 건은 노이즈가 되므로 성공 건만 적재</span></div>
+          <div class="row"><span class="lbl s">선택</span><span>다운로드 로그를 <span class="mk">워터마크 트랜잭션 ID와 매칭</span>. 로그는 2년간 암호화 보관</span></div>
+        </div>
+        <div class="dec-fig">
+          <div class="chain">
+            <span class="pill">유출된 파일</span><span class="ar">→</span>
+            <span class="pill g">워터마크 트랜잭션 ID</span><span class="ar">→</span>
+            <span class="pill g">다운로드 로그</span><span class="ar">→</span>
+            <span class="pill n">누가 · 언제 · 어떤 사유로</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-h"><span class="num">C</span><h4>보안을 운영 가능하게 만든 권한 체계 개편</h4><span class="tag green">권한 구조</span></div>
+        <div class="dec-b">
+          <div class="row"><span class="lbl p">문제</span><span>"누가 이 정보를 볼 수 있는가"를 사람 단위로 정할 수 없으면 보안 처리가 의미 없음</span></div>
+          <div class="row"><span class="lbl s">선택</span><span>업무 권한과 열람 권한 분리. <span class="mk">백엔드는 잘게, 운영자 화면은 단순하게</span></span></div>
+          <div class="row"><span class="lbl r">효과</span><span>행위 단위로 다시 나누거나 플랜별로 권한을 다르게 묶어도 데이터 구조 변경 불필요</span></div>
+        </div>
+        <div class="dec-fig">
+          <div class="struct">
+            <div class="st-card before"><div class="cap">BEFORE</div>
+              <div class="chain"><span class="pill">부서 단위 부여</span><span class="ar">→</span><span class="pill">업무 권한에 열람 포함</span></div>
+              <p>같은 부서 안에서 개인별 대응 불가. 권한 설정이 여러 화면에 분산</p></div>
+            <div class="st-card after"><div class="cap">AFTER</div>
+              <div class="chain"><span class="pill n">1depth 메뉴</span><span class="ar">›</span><span class="pill g">2depth 접근(토글)</span><span class="ar">›</span><span class="pill g">3depth 기능(체크박스)</span></div>
+              <div class="perm-grid"><span>조회</span><span>다운로드</span><span>인증</span><span>반려</span><span>보류</span></div>
+              <div class="grant"><div><b>기본</b>사용자 단위 부여, 템플릿으로 일괄 세팅</div><div><b>예외</b>개인정보 권한 6종 기본 OFF, 필요한 사람만</div></div></div>
+          </div>
+        </div>
+        <div class="note"><b>확장</b> 메뉴 › 기능 단위가 그대로 고객사별 판매 단위. 2depth 토글은 메뉴 상품, 3depth 체크박스는 기능 옵션으로 사용 가능</div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-h"><span class="num">D</span><h4>자동화·AI 도구의 대량 수집 차단</h4><span class="tag green">대량 수집 차단</span></div>
+        <div class="dec-b">
+          <div class="row"><span class="lbl p">문제</span><span>본인 브라우저, 본인 로그인, 사람 속도로 동작하는 도구는 서버가 사람과 구별할 수 없음</span></div>
+          <div class="row"><span class="lbl j">판단</span><span>도구를 알아보고 막는 방식으로는 해결 불가</span></div>
+          <div class="row"><span class="lbl s">선택</span><span>도구가 무엇이든 <span class="mk">한 번에, 하루에 가져갈 수 있는 양을 제한</span>하고 민감 행동마다 사람 확인. 방어를 다섯 겹으로 분리</span></div>
+        </div>
+        <div class="dec-fig">
+          <div class="layers">
+            <div class="node on"><div class="k">LAYER 1</div><div class="v">목록 응답에서 개인정보 제외</div><div class="s">1명씩 조회, 건마다 접근 로그</div></div>
+            <div class="node on"><div class="k">LAYER 2</div><div class="v">하루 열람 상한</div><div class="s">알림에서 차단으로 전환</div></div>
+            <div class="node"><div class="k">LAYER 3</div><div class="v">민감 행동마다 사람 확인</div><div class="s">누적 캡차, OTP 재인증</div></div>
+            <div class="node"><div class="k">LAYER 4</div><div class="v">로그인 · 세션</div><div class="s">로그인 OTP, 만료, 실패 잠금</div></div>
+            <div class="node"><div class="k">LAYER 5</div><div class="v">확장 탐지(보조)</div><div class="s">다른 신호와 겹칠 때만 반영</div></div>
+          </div>
+        </div>
+        <div class="note"><b>기준</b> 숫자는 감으로 정하지 않음. 판단 기준을 먼저 확정하고 값은 집계로 채움 (예: 하루 상한 = 역할별 하루 열람량 p99 × 1.5). 오탐 0 우선</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">03</span><h3>결과</h3><span class="line"></span></div>
+    <div class="results">
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>모든 개인정보 항목 접근 인원 <span class="hl">절반 이하로 축소</span><small>대체 업무 시 관리자가 필요한 권한만 부여했다가 회수</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>각자 업무에 필요한 항목만 열람<small>인증 업무 권한을 받아도 건강정보는 별도 권한 필요</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>유출 파일 하나로 <span class="hl">누가, 언제, 어떤 사유로</span> 받았는지 확인 가능<small>이전에는 추적할 방법 없음</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>권한 부여 단위 부서 → 사용자<small>템플릿으로 신규 사용자 권한 일괄 세팅, 설정 화면 한 곳으로 통합</small></p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">04</span><h3>개선 흐름</h3><span class="line"></span></div>
+    <div class="hist">
+      <div class="h-item">
+        <div class="h-date">STEP 1 · 보안 강화</div>
+        <div class="h-what">3단계 보호 장치와 조회·다운로드 접속기록 적용</div>
+        <div class="h-found"><b>발견</b>"누가 볼 수 있는가"를 사람 단위로 정할 수 없음</div>
+      </div>
+      <div class="h-item">
+        <div class="h-date">STEP 2 · 권한 체계</div>
+        <div class="h-what">사용자 단위, 3단 위계 권한 구조로 개편</div>
+        <div class="h-found"><b>발견</b>메뉴 › 기능 단위가 판매 단위로 쓰일 수 있음</div>
+      </div>
+      <div class="h-item">
+        <div class="h-date">STEP 3 · SaaS 구조</div>
+        <div class="h-what">권한 단위를 고객사별 판매 단위로 쓸 수 있게 설계</div>
+        <div class="h-found"><b>발견</b>사람의 행동은 통제했지만 도구는 막지 못함</div>
+      </div>
+      <div class="h-item">
+        <div class="h-date">STEP 4 · 자동화·AI 대응</div>
+        <div class="h-what">반출 구조, 하루 양, 사람 확인을 통제하는 방어 적용</div>
+      </div>
+    </div>
+  </div>
+
+</div></section>
+
+<!-- ===================== PROJECT 02 ===================== -->
+<section class="project" id="p2"><div class="wrap">
+
+  <div class="p-head">
+    <span class="p-no">PROJECT 02</span>
+    <h2>슬랙 AI 에이전트 — 개인정보 파일 감지, 삭제 안내</h2>
+    <p class="ctx">슬랙에 올라온 파일에서 개인정보를 감지해 올린 사람에게 삭제를 안내하고, 삭제 현황을 점검하는 기능</p>
+    <dl class="p-meta">
+      <div><dt>회사</dt><dd>웍스메이트</dd></div>
+      <div><dt>영역</dt><dd>사내 보안 운영 자동화</dd></div>
+      <div><dt>구성</dt><dd>슬랙 봇 + AI 에이전트(클로드)</dd></div>
+      <div><dt>KEYWORD</dt><dd><span class="tag">AI Agent</span><span class="tag">AX</span><span class="tag">개인정보 보호</span><span class="tag">업무 자동화</span></dd></div>
+    </dl>
+    <div class="summary">감지 기능이 <span class="hl">개인정보를 다시 쌓지 않도록</span> 원문과 값을 어디에도 남기지 않고, 오탐을 측정한 뒤 단계적으로 적용</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">01</span><h3>문제</h3><span class="line"></span></div>
+    <p class="sec-lead">업무상 필요로 서비스 사용자 및 연관자의 개인정보가 담긴 문서가 슬랙에 올라오는 경우가 있음</p>
+    <div class="probs c3">
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-doc"/></svg></div>
+        <h4>지워지지 않는 파일</h4>
+        <p>업무가 끝난 뒤에도 해당 스레드와 파일이 <span class="nv">삭제되지 않고 남음</span></p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-eye"/></svg></div>
+        <h4>무관한 직원에게 노출</h4>
+        <p>업무와 관계없는 직원이 <span class="nv">개인정보를 볼 수 있는 상태</span></p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-lock"/></svg></div>
+        <h4>감지·방어 수단 없음</h4>
+        <p>회사 차원에서 쓸 수 있는 <span class="nv">슬랙 내 개인정보 감지 기능 부재</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">02</span><h3>설계 판단</h3><span class="line"></span></div>
+    <div class="decs">
+
+      <div class="dec">
+        <div class="dec-h"><span class="num">A</span><h4>감지부터 현황 보고까지 한 흐름으로</h4><span class="tag green">처리 흐름</span></div>
+        <div class="dec-b">
+          <div class="row"><span class="lbl s">선택</span><span>검사 대상은 봇이 들어간 채널의 이미지 · PDF · 엑셀. DM, 봇 없는 채널, 글 본문은 제외</span></div>
+          <div class="row"><span class="lbl j">판단</span><span>20MB · 30쪽 · 변환 60초 초과 또는 판독 실패 시 <span class="mk">안내 없이 기록만</span></span></div>
+        </div>
+        <div class="dec-fig">
+          <div class="flow tight">
+            <div class="node"><div class="k">1</div><div class="v">파일 올림</div></div>
+            <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+            <div class="node"><div class="k">2</div><div class="v">검사 대상 선별</div></div>
+            <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+            <div class="node on"><div class="k">3</div><div class="v">맥 안에서 판독 · 판정</div></div>
+            <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+            <div class="node on"><div class="k">4</div><div class="v">스레드 삭제 안내</div></div>
+            <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+            <div class="node"><div class="k">5</div><div class="v">삭제 여부 확인</div><div class="s">안내 후 24시간 내</div></div>
+            <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+            <div class="node dark"><div class="k">6</div><div class="v">현황 보고</div><div class="s">감지·삭제 건수 매주 비교</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-h"><span class="num">B</span><h4>감지 기능이 개인정보를 다시 쌓지 않게</h4><span class="tag green">최소 수집</span></div>
+        <div class="dec-b">
+          <div class="row"><span class="lbl p">문제</span><span>개인정보를 찾는 기능이 판독 사본과 기록으로 개인정보를 또 보관하게 될 수 있음</span></div>
+          <div class="row"><span class="lbl s">선택</span><span>원문과 값은 어디에도 남기지 않음. 권한은 <span class="mk">파일 읽기만 사용</span>, 채널 글 읽기 권한은 넣지 않음</span></div>
+        </div>
+        <div class="dec-fig">
+          <div class="vals">
+            <div class="val"><div class="vh"><b>판독</b><span class="block">사본 즉시 삭제</span></div><p>맥 안에서만 처리. 사본은 판독 직후 삭제</p></div>
+            <div class="val"><div class="vh"><b>안내</b><span class="block">값 · 위치 미노출</span></div><p>올린 사람을 멘션하고 종류와 건수만 표시</p></div>
+            <div class="val"><div class="vh"><b>기록</b><span class="block">30일 뒤 삭제</span></div><p>파일 ID, 종류별 건수, 처리 결과만 저장. 사람별 집계 없음</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-h"><span class="num">C</span><h4>잘못된 멘션의 부담을 줄이는 적용 방식</h4><span class="tag green">오탐 대응</span></div>
+        <div class="dec-b">
+          <div class="row"><span class="lbl p">문제</span><span>자동 검사는 틀릴 수 있고, 잘못된 멘션은 받는 사람에게 부담</span></div>
+          <div class="row"><span class="lbl s">선택</span><span>"자동 검사라 틀릴 수 있다"는 문구 고정, 같은 파일은 한 번만 안내. <span class="mk">봇은 지우지 않고 올린 사람이 직접 삭제</span></span></div>
+        </div>
+        <div class="dec-fig">
+          <div class="chain">
+            <span class="pill">스위치를 끈 채 배포</span><span class="ar">→</span>
+            <span class="pill g">표본으로 오탐률 측정</span><span class="ar">→</span>
+            <span class="pill g">책임자 확인</span><span class="ar">→</span>
+            <span class="pill n">켬</span>
+          </div>
+        </div>
+        <div class="note"><b>현황 보고 항목</b> 채널별 안내 수 · 종류별 건수 · 건너뜀 수 · 삭제 수</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">03</span><h3>결과</h3><span class="line"></span></div>
+    <div class="results">
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>담당자가 <span class="hl">공유 후 삭제가 의무</span>임을 인지<small>개인정보를 공유하면 안 된다는 점 포함</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>파일·스레드 삭제가 <span class="hl">업무 프로세스의 한 단계</span>로 정착<small>업무 종료 후 리마인드 알림을 통해 삭제</small></p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">04</span><h3>개선 흐름</h3><span class="line"></span></div>
+    <div class="hist">
+      <div class="h-item">
+        <div class="h-date">배포 초기</div>
+        <div class="h-what">스레드 삭제 안내 적용</div>
+        <div class="h-found"><b>발견</b>안내를 받아도 일부 사용자만 삭제</div>
+      </div>
+      <div class="h-item">
+        <div class="h-date">대응</div>
+        <div class="h-what">슬랙 봇 리마인드 알림 추가, 운영 담당자와 주기적으로 소통하며 직접 삭제 요청</div>
+      </div>
+      <div class="h-item">
+        <div class="h-date">이후</div>
+        <div class="h-what">업무 종료 후 삭제가 업무 절차의 한 단계로 자리 잡음</div>
+      </div>
+    </div>
+  </div>
+
+</div></section>
+
+<!-- ===================== PROJECT 03 ===================== -->
+<section class="project" id="p3"><div class="wrap">
+
+  <div class="p-head">
+    <span class="p-no sum">PROJECT 03 · SUMMARY</span>
+    <h2>선불전자지급수단 서비스 구현</h2>
+    <p class="ctx">전자금융거래법 개정에 맞춰, 리뉴얼한 자금세탁방지(AML) 서비스와 결합한 UI · API 형태의 B2B2C 선불 서비스 기획</p>
+    <dl class="p-meta">
+      <div><dt>회사</dt><dd>헥토파이낸셜</dd></div>
+      <div><dt>영역</dt><dd>대고객 가입 · 백오피스</dd></div>
+      <div><dt>형태</dt><dd>B2B2C (UI · API)</dd></div>
+      <div><dt>KEYWORD</dt><dd><span class="tag">선불전자지급수단</span><span class="tag">KYC</span><span class="tag">AML</span><span class="tag">회원상태관리</span></dd></div>
+    </dl>
+    <div class="summary">AML 검증 여부를 기준으로 고객을 <span class="hl">상태값으로 분류</span>해 가입 구조와 회원 상태 전이를 설계</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">01</span><h3>핵심 설계</h3><span class="line"></span></div>
+    <div class="probs c3">
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-lock"/></svg></div>
+        <h4>충전금 보호 정책</h4>
+        <p>선불 충전금은 <span class="nv">분리 예치</span>. 사용 건은 가맹점에 월 정산, 출금 건은 사용자에게 실시간 지급</p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-split"/></svg></div>
+        <h4>가입 Flow 18단계</h4>
+        <p>계좌 인증 동의, WLF, 외국인, 미성년자, EDD 대상 여부에 따라 <span class="nv">무기명 · 기명 · 대기 · 거절</span>로 분기</p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-swap"/></svg></div>
+        <h4>회원 상태 7종</h4>
+        <p>이용 · 대기 · KYC필요 · 휴면 · 계정잠금 · 거절 · 해지. <span class="nv">상태별 전이 조건</span>과 서비스 이용 가능 여부 정의</p>
+      </div>
+    </div>
+    <div class="dec-fig" style="margin:14px 0 0">
+      <div class="flow tight">
+        <div class="node"><div class="k">인증</div><div class="v">휴대폰 본인 인증</div></div>
+        <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node"><div class="k">계좌</div><div class="v">예금주 조회 · 점유 인증</div></div>
+        <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node on"><div class="k">AML</div><div class="v">WLF 통과 판정</div><div class="s">미통과 시 가입 거절</div></div>
+        <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node on"><div class="k">AML</div><div class="v">KYC · EDD</div><div class="s">EDD 대상은 신분증 OCR, 간편 인증</div></div>
+        <div class="arr"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node dark"><div class="k">완료</div><div class="v">제휴사별 회원 ID 생성</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">02</span><h3>산출물</h3><span class="line"></span></div>
+    <div class="results">
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>서비스 가입 UI<small>별도 화면이 없는 가맹점을 위한 제공 화면</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>머니 충전 · 출금 화면 설계<small>회원 타입별 한도 실시간 검증, 출금 계좌 점유 인증</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>백오피스 선불 회원 목록 · 상세<small>수기 상태 변경, 상태 변경 이력, <span class="nv">마스킹 해제 시 사유 입력과 이력 기록</span></small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>백오피스 머니 · 포인트 거래 내역<small>현금성 · 비현금성 거래 건별 적재, 가맹점 · 상점 단위 조회</small></p></div>
+    </div>
+  </div>
+
+</div></section>
+
+<!-- ===================== PROJECT 04 ===================== -->
+<section class="project" id="p4"><div class="wrap">
+
+  <div class="p-head">
+    <span class="p-no sum">PROJECT 04 · SUMMARY</span>
+    <h2>노쇼 위험도 예측 로직 구현</h2>
+    <p class="ctx">건설일용근로자가 현장에 노쇼할 확률을 예측하는 룰 기반 모델</p>
+    <dl class="p-meta">
+      <div><dt>회사</dt><dd>웍스메이트</dd></div>
+      <div><dt>영역</dt><dd>앱 응답 수집 · 점수 로직</dd></div>
+      <div><dt>검증 규모</dt><dd>1차 2,117건 · 2차 9,075건</dd></div>
+      <div><dt>KEYWORD</dt><dd><span class="tag">노쇼 예측</span><span class="tag">룰 기반 모델</span><span class="tag">데이터 분석</span></dd></div>
+    </dl>
+    <div class="summary">근로자의 10%만 확인하면 <span class="hl">결근의 63%를 미리 대응</span>할 수 있는 등급 체계</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">01</span><h3>핵심 설계</h3><span class="line"></span></div>
+    <div class="probs c3">
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-bell"/></svg></div>
+        <h4>과거 이력 대신 당일 의사 신호</h4>
+        <p>이력 피처만으로는 정확도 50% 이하. 전날 1회, 당일 2회 <span class="nv">출근 의사를 앱에서 직접 수집</span></p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-chart"/></svg></div>
+        <h4>1차 배포 데이터 분석</h4>
+        <p>결근자와 비결근자의 점수 차이는 응답 +37.0, 노쇼율 +3.6. <span class="nv">가장 강한 신호는 응답</span></p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-edit"/></svg></div>
+        <h4>운영 가능한 규모로 튜닝</h4>
+        <p>가중치 4·3·2·1 → 2·4·1·3. 위험 경계는 <span class="nv">하루 대응 가능 인원 약 60명</span> 안에서 재현율이 가장 높은 지점</p>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span class="from">17%</span><svg style="stroke:var(--lime)"><use href="#i-arrow"/></svg><span class="to">63%</span><span class="cap">위험 등급 재현율</span></div>
+      <div class="metric"><span class="from">50%</span><svg style="stroke:var(--lime)"><use href="#i-arrow"/></svg><span class="to">14%</span><span class="cap">주의 등급 비중</span></div>
+      <div class="metric"><span class="from">0.839</span><svg style="stroke:var(--lime)"><use href="#i-arrow"/></svg><span class="to">0.893</span><span class="cap">AUC</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">02</span><h3>결과</h3><span class="line"></span></div>
+    <div class="results">
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>확인 대상 전체의 52% → <span class="hl">24%</span><small>그 안에 결근의 87% 포함</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>안전 등급 비중 48% → <span class="hl">75%</span><small>안전 등급 출근율 99.6% 유지</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>점수가 오를수록 실제 결근율 상승<small>10점대 0.1% → 80점대 33.3%</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>4일치 시뮬레이션 수치가 2주 실전에서 재현<small>오차 몇 %p 이내, 과적합이 아님을 확인</small></p></div>
+    </div>
+  </div>
+
+</div></section>
+
+<!-- ===================== PROJECT 05 ===================== -->
+<section class="project" id="p5"><div class="wrap">
+
+  <div class="p-head">
+    <span class="p-no sum">PROJECT 05 · SUMMARY</span>
+    <h2>MSA 플랫폼 구축</h2>
+    <p class="ctx">기존 모놀리식 플랫폼의 문제를 해결하고 태그 기반의 상품 전시 구조를 구현</p>
+    <dl class="p-meta">
+      <div><dt>회사</dt><dd>오토앤</dd></div>
+      <div><dt>영역</dt><dd>플랫폼 구조 · 백오피스</dd></div>
+      <div><dt>목표</dt><dd>CPU 30% 이하 · 조회 0.5초 이하</dd></div>
+      <div><dt>KEYWORD</dt><dd><span class="tag">MSA</span><span class="tag">태그 구조</span><span class="tag">성능 개선</span><span class="tag">백오피스</span></dd></div>
+    </dl>
+    <div class="summary">상품을 카테고리 종속에서 <span class="hl">태그 구조</span>로 바꾸고, 클라우드 서버 세팅을 체크리스트로 관리해 성능 목표 달성</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">01</span><h3>핵심 설계</h3><span class="line"></span></div>
+    <div class="probs c3">
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-grid"/></svg></div>
+        <h4>계층형에서 태그 구조로</h4>
+        <p>TPM과 원인 분석 후 <span class="nv">상품이 특정 카테고리에 종속되는 구조</span>를 문제로 정의. 상품 DB 분리, 태그 매칭으로 조회</p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-lock"/></svg></div>
+        <h4>백오피스 정책</h4>
+        <p>주문·정산 관리는 <span class="nv">개인정보 마스킹</span>, 다운로드 시 IP · 로그인 정보 · 일시 · 사유를 로그로 적재</p>
+      </div>
+      <div class="prob">
+        <div class="ic"><svg><use href="#i-history"/></svg></div>
+        <h4>히스토리 · 리스크 관리</h4>
+        <p>Excel, Jira로 요청·처리 히스토리 관리. 관리 항목에 <span class="nv">ISMS 보안조치사항 적용</span> 포함</p>
+      </div>
+    </div>
+    <div class="dec-fig" style="margin:14px 0 0">
+      <p class="sec-lead" style="margin-bottom:12px"><span class="nv">클라우드 서버 세팅 업무 지원</span> · 개발자의 인프라 세팅 진척도와 정확도를 위한 체크리스트 작성 및 관리</p>
+      <div class="vals">
+        <div class="val"><div class="vh"><b>인스턴스 생성, WEB·WAS 설치</b><span class="block">접근 권한</span></div><p>담당자별 접근 권한(SSH, sudo), WEB·WAS 보안그룹, nvm·git 등 설치 권한</p></div>
+        <div class="val"><div class="vh"><b>SSL 인증, 로컬 빌드</b><span class="block">TLS</span></div><p>인증서 오류와 TLS 설정, 빌드 현황에 따른 개발·운영계 메모리 증감 요청</p></div>
+        <div class="val"><div class="vh"><b>EC2 인스턴스 간 통신 테스트</b><span class="block">방화벽</span></div><p>방화벽 통신 체크리스트(Source · Destination · Port · Protocol), 테스트 이슈 리스트</p></div>
+      </div>
+    </div>
+    <div class="metrics" style="grid-template-columns:1fr 1fr">
+      <div class="metric"><span class="from">70%</span><svg style="stroke:var(--lime)"><use href="#i-arrow"/></svg><span class="to">26%</span><span class="cap">서버 CPU 사용률 (Load Test 1회차 → 5회차, 목표 30% 이하)</span></div>
+      <div class="metric"><span class="from">1.24초</span><svg style="stroke:var(--lime)"><use href="#i-arrow"/></svg><span class="to">0.49초</span><span class="cap">쇼핑몰 상품 목록 조회 (목표 0.5초 이하)</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">02</span><h3>결과</h3><span class="line"></span></div>
+    <div class="results">
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>서버 CPU 사용률 <span class="hl">26%</span>로 목표 달성<small>레거시는 전체 도메인 서버 90% 이상</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>쇼핑몰 속도 목표 0.5초 이하 달성<small>메인 0.5초 · 상품 리스트 0.49초 · 장바구니 0.49초</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>태그 매칭으로 즉시 조회<small>다양한 태그로 연관 검색, 확장 검색·추천 가능</small></p></div>
+      <div class="res"><span class="ck"><svg><use href="#i-check"/></svg></span><p>기존 백오피스와 UX 차이가 드러나지 않게 전환<small>주문 프로세스와 상태값 변경 정책 유지</small></p></div>
+    </div>
+  </div>
+
+</div></section>
+
+</main>
+
+<footer><div class="wrap">서비스 기획 포트폴리오 · 프로젝트 5건</div></footer>
+</body>
+</html>
